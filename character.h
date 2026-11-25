@@ -16,7 +16,7 @@ public:
   void next_colour();
   void draw() const;
   void moveCharacter(vec4 delta);
-  
+  void turnCharacter(GLfloat dtheta_x, GLfloat dtheta_y, GLfloat dtheta_z);
 
 private:
   GLuint vao[2], buffer[2], ebo[6];
