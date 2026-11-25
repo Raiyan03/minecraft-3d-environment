@@ -39,8 +39,8 @@ void init()
   character[1] = new Character(loc, faceColourLoc, modelLoc, vec4(3, 0, 0, 0),
 		       0, 0, 45, 1, 1, 2);
 
-  vec4 eye(1.5, -10, 1.5, 1);
-  vec4 at(1.5, 0, 1.5, 1);
+  vec4 eye(0, -4, 3, 1);
+  vec4 at(0, 0, 2, 1);
   vec4 up(0,0,1,0);
   camera = new Camera(viewLoc, projLoc, eye, at, up, -10, 10, -3, 15, -1, 100);
 
@@ -110,16 +110,20 @@ void arrow(int key, int x, int y)
 {
   switch (key) {
   case GLUT_KEY_LEFT:
-    character[0]->moveCharacter(vec4(-0.5, 0, 0, 0));
+    character[0]->moveCharacter(vec4(-0.2, 0, 0, 0));
+    camera->moveCam(-0.2, 0.0, 0.0);
     break;
   case GLUT_KEY_RIGHT:
-    character[0]->moveCharacter(vec4(0.5, 0, 0, 0));
+    character[0]->moveCharacter(vec4(0.2, 0, 0, 0));
+    camera->moveCam(0.2, 0.0, 0.0);
     break;
   case GLUT_KEY_UP:
-    character[0]->moveCharacter(vec4(0, 0.5, 0.0, 0));
+    character[0]->moveCharacter(vec4(0, 0.2, 0.0, 0));
+    camera->moveCam(0.0, 0.2, 0.0);
     break;
   case GLUT_KEY_DOWN:
-    character[0]->moveCharacter(vec4(0, -0.5, 0.0, 0));
+    character[0]->moveCharacter(vec4(0, -0.2, 0.0, 0));
+    camera->moveCam(0.0, -0.2, 0.0);
     break;
   }
   glutPostRedisplay();
