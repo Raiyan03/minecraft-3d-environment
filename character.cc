@@ -75,6 +75,11 @@ void Character::moveCharacter(vec4 delta)
   model *= Translate(delta);
 }
 
+void Character::turnCharacter(GLfloat dtheta_x, GLfloat dtheta_y, GLfloat dtheta_z)
+{
+  model *= RotateX(dtheta_x) * RotateY(dtheta_y) * RotateZ(dtheta_z);
+}
+
 void Character::draw() const
 {
   glUniformMatrix4fv(model_loc, 1, GL_TRUE, model);
