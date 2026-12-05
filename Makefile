@@ -1,7 +1,7 @@
 CC=g++
 CFLAGS=-Iinclude -std=c++11 -g
-# LIBS=-lglut -lGLEW -lGL -lGLU
-LIBS=-lfreeglut -lglew32 -lopengl32 -lglu32
+LIBS=-lglut -lGLEW -lGL -lGLU
+# LIBS=-lfreeglut -lglew32 -lopengl32 -lglu32
 # Default target executed when no arguments are given to make.
 default_target: minecraft
 .PHONY : default_target
