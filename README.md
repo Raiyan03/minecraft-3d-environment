@@ -25,7 +25,6 @@ GRASS TEXTURE IS GRASS PNG
 - **F4:** Selfie view
 ### Other Controls
 
-- **S:** Move the sun (takes approximately 5 seconds to update)
 - **Esc:** Exit the game
 
 ## Project status
