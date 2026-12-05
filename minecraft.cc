@@ -261,6 +261,33 @@ void updateCamera()
     break;
   }
 
+  case 4:
+  {
+    // Selfie view, looking towards the character with background in view
+    eye = vec4(
+        pos.x + forward.x * 8.0,
+        pos.y + 4.0,
+        pos.z + forward.z * 8.0,
+        1.0
+    );
+
+    // Look towards the centre of the character.
+    at = vec4(
+        pos.x,
+        pos.y + 2.0,
+        pos.z,
+        1.0
+    );
+
+    up = vec4(0, 1, 0, 0);
+
+    camera->setPerspective(
+        60.0, aspectRatio, 0.1, 100.0
+    );
+
+    break;
+  }
+
   default:
       return;
   }
@@ -452,6 +479,11 @@ void arrow(int key, int x, int y)
 
     case GLUT_KEY_F3: //Switch first-person view
       cameraMode = 3;
+      glutPostRedisplay();
+      break;
+
+    case GLUT_KEY_F4: // Selfie view
+      cameraMode = 4;
       glutPostRedisplay();
       break;
   }
