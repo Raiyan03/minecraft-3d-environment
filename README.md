@@ -2,9 +2,10 @@
 
 An interactive 3D courtyard built with C++17 and OpenGL 3.2. Guide a blocky explorer through a timber lodge, watch two robots patrol the yard, and switch cameras as daylight fades.
 
-**[Watch the 66-second demo](docs/blockyard-demo.mp4?raw=true)** · MP4 · 720p · On-screen explanations, no audio
 
-[![Play the Blockyard demo showing the courtyard, patrol robots and lodge](docs/courtyard.png)](docs/blockyard-demo.mp4?raw=true)
+https://github.com/user-attachments/assets/75959c8e-ed73-4579-80f5-e4d97875dad3
+
+
 
 The walkthrough uses scripted inputs in the OpenGL renderer. Some shots change speed to make the motion easier to follow.
 
