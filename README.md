@@ -67,8 +67,8 @@ The simulation tests run without a display. The capture command needs an OpenGL 
 
 ## Credits
 
-Blockyard is a portfolio adaptation of a team computer graphics project. The original repository records contributions by Jared Belisle, Raiyan Anwar, Sam kebert and Saad Muhammad. The original team project provided the character movement, patrols, collision model, camera modes and indoor/outdoor lighting concept.
+Blockyard is a adaptation of a team computer graphics project. The original repository records contributions by Jared Belisle, Raiyan Anwar, Sam kebert and Saad Muhammad. The original team project provided the character movement, patrols, collision model, camera modes and indoor/outdoor lighting concept.
 
-The portfolio edition reorganizes simulation and rendering, adds a shared cube renderer, replaces external skins and grass images with geometry and procedural shading, and adds repeatable tests and frame capture.
+The current edition reorganizes simulation and rendering, adds a shared cube renderer, replaces external skins and grass images with geometry and procedural shading, and adds repeatable tests and frame capture.
 
 [Angel's OpenGL example utilities](third_party/angel) supply the vector, matrix and shader-loading helpers. Local changes correct the homogeneous vector constructor and release shader objects after attachment.
