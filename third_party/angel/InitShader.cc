@@ -1,5 +1,5 @@
 
-#include "../include/Angel.h"
+#include <Angel.h>
 
 namespace Angel {
 
@@ -76,6 +76,7 @@ InitShader(const char* vShaderFile, const char* fShaderFile)
 	delete [] s.source;
 
 	glAttachShader( program, shader );
+        glDeleteShader(shader);
     }
 
     /* link  and error check */
@@ -102,3 +103,5 @@ InitShader(const char* vShaderFile, const char* fShaderFile)
 }
 
 }  // Close namespace Angel block
+
+

@@ -1,0 +1,14 @@
+name: Linux OpenGL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libglew-dev freeglut3-dev libgl1-mesa-dri xvfb xauth
+      - run: make -j2 && make test
+      - run: xvfb-run -a -s "-screen 0 1280x720x24" ./build/blockyard --capture
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"

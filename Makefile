@@ -1,37 +1,29 @@
-CC=g++
-CFLAGS=-Iinclude -std=c++11 -g
-LIBS=-lglut -lGLEW -lGL -lGLU
-# LIBS=-lfreeglut -lglew32 -lopengl32 -lglu32
-# Default target executed when no arguments are given to make.
-default_target: minecraft
-.PHONY : default_target
+CXXFLAGS ?= -O2
+CPPFLAGS += -isystem third_party/angel -Isrc
+LDLIBS += -lglut -lGLEW -lGL
+objects := build/main.o build/simulation.o build/render.o build/InitShader.o
 
-minecraft: minecraft.o character.o camera.o world.o building.o InitShader.o
-	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+.PHONY: all run test clean
+all: build/blockyard
 
-minecraft.o: minecraft.cc 
-	$(CC) $(CFLAGS) -c minecraft.cc
+build/blockyard: $(objects)
+	$(CXX) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
-character.o: character.cc 
-	$(CC) $(CFLAGS) -c character.cc
+vpath %.cc src third_party/angel tests
+build/%.o: %.cc | build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 -Wall -Wextra -MMD -MP -c $< -o $@
 
-camera.o: camera.cc 
-	$(CC) $(CFLAGS) -c camera.cc
+build:
+	mkdir -p $@
 
-world.o: world.cc
-	$(CC) $(CFLAGS) -c world.cc
+run: build/blockyard
+	./build/blockyard
 
-building.o: building.cc
-	$(CC) $(CFLAGS) -c building.cc
-
-minecraft.o: character.h camera.h world.h building.h
-character.o: character.h
-camera.o: camera.h
-world.o: world.h
-building.o: building.h
-
-InitShader.o: common/InitShader.cc
-	$(CC) $(CFLAGS) -c $^
+test: build/check.o build/simulation.o
+	$(CXX) $(LDFLAGS) $^ -o build/check
+	./build/check
 
 clean:
-	rm -f minecraft *~ *.o
+	rm -rf build
+
+-include build/*.d
